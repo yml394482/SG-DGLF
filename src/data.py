@@ -160,7 +160,7 @@ class Planetoid(InMemoryDataset):
         assert self.split in ['public', 'full', 'geom-gcn', 'random']
 
         super().__init__(root, transform, pre_transform)
-        self.data, self.slices = torch.load(self.processed_paths[0])
+        self.data, self.slices = torch.load(self.processed_paths[0], weights_only=False)
 
         self.data.train_mask = Imbalance(self.name,self.data,self.ratio).split_semi_dataset()
 
